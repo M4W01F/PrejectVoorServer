@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Elderwood Forest",
+    "region": "North",
+    "dangerLevel": 3,
+    "isSafeZone": false,
+    "image": "https://example.com/locations/elderwood.png"
+  },
+  {
+    "id": 2,
+    "name": "Silverkeep City",
+    "region": "Central",
+    "dangerLevel": 1,
+    "isSafeZone": true,
+    "image": "https://example.com/locations/silverkeep.png"
+  }
+]

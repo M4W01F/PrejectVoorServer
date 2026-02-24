@@ -1,0 +1,82 @@
+[
+  {
+    "id": 101,
+    "name": "Arden Steelheart",
+    "description": "A disciplined warrior trained in the northern mountains.",
+    "level": 12,
+    "isActive": true,
+    "birthDate": "1998-04-12",
+    "image": "(nog image vinden)",
+    "class": "warrior",
+    "skills": ["Sword Mastery", "Shield Block", "Battle Cry"],
+    "inventoryItem": {
+      "id": 1,
+      "name": "Iron Sword",
+      "type": "weapon",
+      "value": 150,
+      "rarity": "common",
+      "image": "(nog image vinden)"
+    },
+    "homeLocationId": 1
+  },
+  {
+    "id": 102,
+    "name": "Lyra Moonwhisper",
+    "description": "A mysterious mage who manipulates arcane fire.",
+    "level": 18,
+    "isActive": true,
+    "birthDate": "2001-11-03",
+    "image": "(nog image vinden)",
+    "class": "mage",
+    "skills": ["Fireball", "Arcane Shield", "Teleport"],
+    "inventoryItem": {
+      "id": 3,
+      "name": "Fire Staff",
+      "type": "weapon",
+      "value": 600,
+      "rarity": "rare",
+      "image": "(nog image vinden)"
+    },
+    "homeLocationId": 2
+  },
+  {
+    "id": 103,
+    "name": "Thorne Blackclaw",
+    "description": "A rogue who moves unseen through the shadows.",
+    "level": 15,
+    "isActive": false,
+    "birthDate": "1995-06-21",
+    "image": "(nog image vinden)",
+    "class": "rogue",
+    "skills": ["Stealth", "Backstab", "Poison Craft"],
+    "inventoryItem": {
+      "id": 4,
+      "name": "Shadow Cloak",
+      "type": "armor",
+      "value": 900,
+      "rarity": "epic",
+      "image": "(nog image vinden)"
+    },
+    "homeLocationId": 1
+  },
+  {
+    "id": 104,
+    "name": "Seraphine Dawnlight",
+    "description": "A cleric devoted to healing and divine protection.",
+    "level": 20,
+    "isActive": true,
+    "birthDate": "1990-02-14",
+    "image": "(nog image vinden)",
+    "class": "cleric",
+    "skills": ["Heal", "Blessing", "Holy Barrier"],
+    "inventoryItem": {
+      "id": 5,
+      "name": "Crystal Amulet",
+      "type": "trinket",
+      "value": 1200,
+      "rarity": "legendary",
+      "image": "(nog image vinden)"
+    },
+    "homeLocationId": 2
+  }
+]

@@ -23,7 +23,9 @@ async function getCharacters() {
 
 // Homepage (Redirect characters)
 app.get("/", (req, res) => {
-  res.redirect("/characters");
+  res.render("index", {
+    title: "Home"
+  });
 });
 
 // Character Overview

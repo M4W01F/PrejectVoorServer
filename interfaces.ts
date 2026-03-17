@@ -31,9 +31,9 @@ export interface Character {
 }
 
 // JSON data importeren uit data
-import charactersJson from "./Data/characters.json";
-import itemsJson from "./Data/items.json";
-import locationsJson from "./Data/locations.json";
+import charactersJson from "./data/characters.json";
+import itemsJson from "./data/items.json";
+import locationsJson from "./data/locations.json";
 
 export const characters: Character[] = charactersJson;
 export const items: Item[] = itemsJson;

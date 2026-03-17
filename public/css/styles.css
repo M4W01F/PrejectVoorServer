@@ -40,6 +40,14 @@ table {
   border-radius: 6px;
   overflow: hidden;
 }
+table td, table th {
+  border-right: 1px solid #ccc;
+}
+
+table td:last-child,
+table th:last-child {
+  border-right: none;
+}
 
 thead {
   background: #333;

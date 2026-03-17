@@ -1,0 +1,55 @@
+<h1>Locations</h1>
+
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="search" value="<%= search %>" placeholder="Search locations...">
+  <button type="submit">Filter</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>
+        <a class="sort-link" href="?sort=name&dir=<%= sort === 'name' && dir === 1 ? 'desc' : 'asc' %>">
+          Name
+          <span class="sort-arrows">
+            <span class="<%= sort === 'name' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+            <span class="<%= sort === 'name' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+          </span>
+        </a>
+      </th>
+
+      <th>
+        <a class="sort-link" href="?sort=region&dir=<%= sort === 'region' && dir === 1 ? 'desc' : 'asc' %>">
+          Region
+          <span class="sort-arrows">
+            <span class="<%= sort === 'region' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+            <span class="<%= sort === 'region' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+          </span>
+        </a>
+      </th>
+
+      <th>
+        <a class="sort-link" href="?sort=dangerLevel&dir=<%= sort === 'dangerLevel' && dir === 1 ? 'desc' : 'asc' %>">
+          Danger Level
+          <span class="sort-arrows">
+            <span class="<%= sort === 'dangerLevel' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+            <span class="<%= sort === 'dangerLevel' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+          </span>
+        </a>
+      </th>
+
+      <th>Details</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% locations.forEach(l => { %>
+      <tr>
+        <td><%= l.name %></td>
+        <td><%= l.region %></td>
+        <td><%= l.dangerLevel %></td>
+        <td><a href="/locations/<%= l.id %>">View</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

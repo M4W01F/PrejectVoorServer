@@ -1,0 +1,67 @@
+<h1>Items</h1>
+
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="search" value="<%= search %>" placeholder="Search items...">
+  <button type="submit">Filter</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>
+        <a class="sort-link" href="?sort=name&dir=<%= sort === 'name' && dir === 1 ? 'desc' : 'asc' %>">
+          Name
+          <span class="sort-arrows">
+            <span class="<%= sort === 'name' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+            <span class="<%= sort === 'name' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+          </span>
+        </a>
+      </th>
+
+      <th>
+        <a class="sort-link" href="?sort=type&dir=<%= sort === 'type' && dir === 1 ? 'desc' : 'asc' %>">
+          Type
+          <span class="sort-arrows">
+            <span class="<%= sort === 'type' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+            <span class="<%= sort === 'type' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+          </span>
+        </a>
+      </th>
+
+      <th>
+        <a class="sort-link" href="?sort=value&dir=<%= sort === 'value' && dir === 1 ? 'desc' : 'asc' %>">
+          Value
+          <span class="sort-arrows">
+            <span class="<%= sort === 'value' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+            <span class="<%= sort === 'value' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+          </span>
+        </a>
+      </th>
+
+      <th>
+        <a class="sort-link" href="?sort=rarity&dir=<%= sort === 'rarity' && dir === 1 ? 'desc' : 'asc' %>">
+          Rarity
+          <span class="sort-arrows">
+            <span class="<%= sort === 'rarity' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+            <span class="<%= sort === 'rarity' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+          </span>
+        </a>
+      </th>
+
+      <th>Details</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% items.forEach(i => { %>
+      <tr>
+        <td><%= i.name %></td>
+        <td><%= i.type %></td>
+        <td><%= i.value %></td>
+        <!-- Zorgt voor hoofdletters -->
+        <td><%= i.rarity.trim().charAt(0).toUpperCase() + i.rarity.trim().slice(1).toLowerCase() %></td>
+        <td><a href="/items/<%= i.id %>">View</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

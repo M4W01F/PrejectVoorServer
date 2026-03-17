@@ -1,0 +1,8 @@
+<h1><%= item.name %></h1>
+
+<p><strong>Type:</strong> <%= item.type %></p>
+<p><strong>Value:</strong> <%= item.value %></p>
+<!-- Zorgt voor hoofdletters -->
+<p><strong>Rarity:</strong> <%= item.rarity.trim().charAt(0).toUpperCase() + item.rarity.trim().slice(1).toLowerCase() %></p>
+
+<p><a href="/items">Back to Items</a></p>

@@ -1,0 +1,71 @@
+<h1>Characters</h1>
+
+<form method="GET">
+  <input type="text" name="search" value="<%= search %>" placeholder="Search name...">
+  <button type="submit">Filter</button>
+</form>
+
+<table border="1" cellpadding="8" cellspacing="0" style="margin-top:20px;">
+<thead>
+  <tr>
+
+    <!-- naam sort -->
+    <th>
+      <a class="sort-link" href="?sort=name&dir=<%= sort === 'name' && dir === 1 ? 'desc' : 'asc' %>">
+        Name
+        <span class="sort-arrows">
+          <span class="<%= sort === 'name' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+          <span class="<%= sort === 'name' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+        </span>
+      </a>
+    </th>
+
+    <!-- class sort -->
+    <th>
+      <a class="sort-link" href="?sort=class&dir=<%= sort === 'class' && dir === 1 ? 'desc' : 'asc' %>">
+        Class
+        <span class="sort-arrows">
+          <span class="<%= sort === 'class' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+          <span class="<%= sort === 'class' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+        </span>
+      </a>
+    </th>
+
+    <!-- lvl sort -->
+    <th>
+      <a class="sort-link" href="?sort=level&dir=<%= sort === 'level' && dir === 1 ? 'desc' : 'asc' %>">
+        Level
+        <span class="sort-arrows">
+          <span class="<%= sort === 'level' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+          <span class="<%= sort === 'level' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+        </span>
+      </a>
+    </th>
+
+    <!-- actief sort -->
+    <th>
+      <a class="sort-link" href="?sort=isActive&dir=<%= sort === 'isActive' && dir === 1 ? 'desc' : 'asc' %>">
+        Active
+        <span class="sort-arrows">
+          <span class="<%= sort === 'isActive' && dir === 1 ? 'sort-active' : '' %>">▲</span>
+          <span class="<%= sort === 'isActive' && dir === -1 ? 'sort-active' : '' %>">▼</span>
+        </span>
+      </a>
+    </th>
+
+    <th>Details</th>
+  </tr>
+</thead>
+
+  <tbody>
+    <% characters.forEach(c => { %>
+      <tr>
+        <td><%= c.name %></td>
+        <td><%= c.class %></td>
+        <td><%= c.level %></td>
+        <td><%= c.isActive %></td>
+        <td><a href="/characters/<%= c.id %>">View</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

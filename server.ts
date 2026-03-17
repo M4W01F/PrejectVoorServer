@@ -1,92 +1,104 @@
-import * as fs from "fs";
-import * as readline from "readline";
-import { Character } from "./interfaces";
+import express from "express";
+import path from "path";
+import expressLayouts from "express-ejs-layouts";
 
-// JSON inlezen
-const characters: Character[] = JSON.parse(
-  fs.readFileSync("./Data/characters.json", "utf-8")
-);
+const app = express();
+const PORT = 3000;
 
-// Terminal interface
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout
+// EJS instellen
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.use(expressLayouts);
+app.set("layout", "layout");
+
+// Public folders
+app.use(express.static(path.join(__dirname, "public")));
+app.use("/data", express.static(path.join(__dirname, "data")));
+
+// JSON ophalen via fetch
+async function getCharacters() {
+  const res = await fetch("http://localhost:3000/data/characters.json");
+  return await res.json();
+}
+
+// Homepage (Redirect characters)
+app.get("/", (req, res) => {
+  res.redirect("/characters");
 });
 
-function showMenu() {
-  process.stdout.write("\x1B[2J\x1B[3J\x1B[H");
-  console.log("Welcome to the JSON data viewer!\n");
-  console.log("1. View all data");
-  console.log("2. Filter by ID");
-  console.log("3. Exit\n");
+// Character Overview
+app.get("/characters", async (req, res) => {
+  let characters = await getCharacters();
 
-  rl.question("Please enter your choice: ", (choice) => {
-    switch (choice) {
-      case "1":
-        viewAll();
-        break;
-      case "2":
-        filterById();
-        break;
-      case "3":
-        console.log("Goodbye!");
-        rl.close();
-        break;
-      default:
-        console.log("Invalid choice!");
-        returnToMenu();
-    }
+  // Filter
+  const search = req.query.search?.toString().toLowerCase() || "";
+  if (search) {
+    characters = characters.filter((c: any) =>
+      c.name.toLowerCase().includes(search)
+    );
+  }
+
+  // Sort default name: asc
+  const sort = req.query.sort?.toString() || "name";
+  const dir = req.query.dir === "desc" ? -1 : 1;
+
+  if (sort) {
+    characters.sort((a: any, b: any) => {
+      if (a[sort] < b[sort]) return -1 * dir;
+      if (a[sort] > b[sort]) return 1 * dir;
+      return 0;
+    });
+  }
+
+  res.render("characters", {
+    title: "Characters",
+    characters,
+    search,
+    sort,
+    dir
   });
-}
+});
 
-function viewAll() {
-  process.stdout.write("\x1B[2J\x1B[3J\x1B[H");
-  characters.forEach((char) => {
-    console.log(`- ${char.name} (${char.id})`);
+// Detail Pagina
+app.get("/characters/:id", async (req, res) => {
+  const characters = await getCharacters();
+  const id = Number(req.params.id);
+
+  const character = characters.find((c: any) => c.id === id);
+
+  if (!character) {
+    return res.status(404).send("Character not found");
+  }
+
+  res.render("character-detail", {
+    title: character.name,
+    character
   });
-  returnToMenu();
-}
+});
 
-function filterById() {
-    process.stdout.write("\x1B[2J\x1B[3J\x1B[H");
-    rl.question("\nPlease enter the ID you want to filter by: ", (idInput) => {
-        const id = Number(idInput);
-        const character = characters.find((c) => c.id === id);
-
-        if (!character) {
-        console.log("\nNo character found with that ID.");
-        returnToMenu();
-        return;
-        }
-
-        console.log(`- ${character.name} (${character.id})`);
-        console.log(`\t- Description: ${character.description}`);
-        console.log(`\t- Level: ${character.level}`);
-        console.log(`\t- Active: ${character.isActive}`);
-        console.log(`\t- Birthdate: ${character.birthDate}`);
-        console.log(`\t- Image: ${character.image}`);
-        console.log(`\t- Class: ${character.class}`);
-        console.log(`\t- Skills: ${character.skills.join(", ")}`);
-
-        console.log(`\t- Inventory Item:`);
-        console.log(`\t\t- Name: ${character.inventoryItem.name}`);
-        console.log(`\t\t- Type: ${character.inventoryItem.type}`);
-        console.log(`\t\t- Value: ${character.inventoryItem.value}`);
-        console.log(`\t\t- Rarity: ${character.inventoryItem.rarity}`);
-        console.log(`\t\t- Image: ${character.inventoryItem.image}`);
-
-        console.log(`\t- Home Location ID: ${character.homeLocationId}`);
-
-        returnToMenu();
+//OOS Paginas
+app.get("/items", (req, res) => {
+  res.render("out-of-scope", {
+    title: "Items",
+    page: "Items"
   });
-}
+});
 
-function returnToMenu() {
-  rl.question("\nPress ENTER to return to the menu...", () => {
-    process.stdout.write("\x1B[2J\x1B[3J\x1B[H");
-    showMenu();
+app.get("/locations", (req, res) => {
+  res.render("out-of-scope", {
+    title: "Locations",
+    page: "Locations"
   });
-}
+});
 
-// Start app
-showMenu();
+app.get("/quests", (req, res) => {
+  res.render("out-of-scope", {
+    title: "Quests",
+    page: "Quests"
+  });
+});
+
+// Start Server
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});

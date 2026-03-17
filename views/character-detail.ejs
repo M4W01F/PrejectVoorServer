@@ -1,0 +1,21 @@
+<h1><%= character.name %></h1>
+
+<% if (character.image) { %>
+  <img src="<%= character.image %>" width="200">
+<% } else { %>
+  <p><em>Geen afbeelding beschikbaar</em></p>
+<% } %>
+
+<p><strong>Description:</strong> <%= character.description %></p>
+<p><strong>Level:</strong> <%= character.level %></p>
+<p><strong>Birthdate:</strong> <%= character.birthDate %></p>
+
+<h2>Skills</h2>
+<ul>
+  <% character.skills.forEach(skill => { %>
+    <li><%= skill %></li>
+  <% }) %>
+</ul>
+
+<h2>Inventory Item</h2>
+<p><%= character.inventoryItem.name %></p>

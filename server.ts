@@ -195,20 +195,6 @@ app.get("/locations/:id", async (req, res) => {
 });
 
 //OOS Paginas
-app.get("/items", (req, res) => {
-  res.render("out-of-scope", {
-    title: "Items",
-    page: "Items"
-  });
-});
-
-app.get("/locations", (req, res) => {
-  res.render("out-of-scope", {
-    title: "Locations",
-    page: "Locations"
-  });
-});
-
 app.get("/quests", (req, res) => {
   res.render("out-of-scope", {
     title: "Quests",

@@ -119,7 +119,6 @@ app.get("/items", async (req, res) => {
       return (aRank - bRank) * dir;
     }
 
-    // Default sort
     if (a[sort] < b[sort]) return -1 * dir;
     if (a[sort] > b[sort]) return 1 * dir;
     return 0;

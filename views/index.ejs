@@ -1,7 +1,10 @@
 <h1>Welkom op de RPG Database</h1>
 
-<p>
-  Dit is de startpagina.  
+<p>        
+  <% if (session && session.user) { %>
+  Welkom, <b><%= session.user.email %></b><br><br>
+  <% } %>
+  Dit is de startpagina.<br>  
   Voor nu is het aangeraden om naar de <strong>Characters</strong> pagina te gaan.
 </p>
 

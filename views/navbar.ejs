@@ -1,3 +1,15 @@
-<nav style="background:#222; padding:10px;">
-  <a href="/" style="color:white; margin-right:15px;">Home</a>
+<nav style="display:flex; justify-content:space-between; padding:1rem; background:#222; color:white;">
+    <div>
+        <a href="/" style="color:white; margin-right:1rem;">Home</a>
+    </div>
+
+    <div style="margin-left:auto;">
+        <% if (!session || !session.user) { %>
+            <a href="/login" style="color:white; margin-right:1rem;">Login</a>
+            <a href="/register" style="color:white;">Register</a>
+        <% } else { %>
+            <span style="margin-right:1rem;"><%= session.user.email %></span>
+            <a href="/logout" style="color:white;">Logout</a>
+        <% } %>
+    </div>
 </nav>

@@ -9,7 +9,9 @@
     // See also https://aka.ms/tsconfig/module
     "module": "CommonJS",
     "target": "ES2020",
-    "moduleResolution": "Node",
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "typeRoots": ["./types", "./node_modules/@types"],
     "types": ["node"],
     "resolveJsonModule": true,
     "esModuleInterop": true,
@@ -20,8 +22,8 @@
 
     // Other Outputs
     "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    "declaration": false,
+    "declarationMap": false,
 
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
@@ -37,11 +39,20 @@
 
     // Recommended Options
     "strict": true,
-    "jsx": "react-jsx",
-    // "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
+
+    // React is not used
+    // "jsx": "react-jsx",
+
+    // Removed because they force TS into bundler mode → node10 fallback
+    // "isolatedModules": true,
+    // "noUncheckedSideEffectImports": true,
+    // "moduleDetection": "force",
+
     "skipLibCheck": true,
-  }
+
+    // Silence TS6 deprecation warnings
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["./**/*.ts", "./**/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
 }

@@ -2,8 +2,15 @@ import express from "express";
 import path from "path";
 import expressLayouts from "express-ejs-layouts";
 
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import session from "express-session";
+import bodyParser from "body-parser";
+
+dotenv.config();
+
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // EJS instellen
 app.set("view engine", "ejs");
@@ -11,11 +18,112 @@ app.set("views", path.join(__dirname, "views"));
 app.use(expressLayouts);
 app.set("layout", "layout");
 
+// Sessions voor login
+app.use(
+  session({
+    secret: process.env.JWT_SECRET!,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dagen
+      httpOnly: true,
+      secure: false // true voor https (dus render of wanneer het gehost wordt) false voor http (dus local host)
+    }
+  })
+);
+
+// Nodig voor POST forms (login/register)
+app.use(bodyParser.urlencoded({ extended: true }));
+
 // Public folders
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/data", express.static(path.join(__dirname, "data")));
 
-// JSON ophalen via fetch
+// MongoDB connectie
+mongoose
+  .connect(process.env.MONGO_URI!)
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.error("MongoDB error:", err));
+
+// User model importeren
+import User from "./models/User";
+
+
+app.use((req, res, next) => {
+    res.locals.session = req.session;
+    next();
+});
+
+
+// Login pagina
+app.get("/login", (req, res) => {
+  res.render("login", { title: "Login", error: null });
+});
+
+// Login logic
+app.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+
+  // Admin login via ENV
+  if (
+    email === process.env.ADMIN_EMAIL &&
+    password === process.env.ADMIN_PASSWORD
+  ) {
+    req.session.user = { email, role: "admin" };
+    return res.redirect("/dashboard");
+  }
+
+  // User login via database
+  const user = await User.findOne({ email });
+
+  if (!user || user.password !== password) {
+    return res.render("login", {
+      title: "Login",
+      error: "Ongeldige login gegevens",
+    });
+  }
+
+  req.session.user = { email: user.email, role: "user" };
+  res.redirect("/dashboard");
+});
+
+// Register pagina
+app.get("/register", (req, res) => {
+  res.render("register", { title: "Register" });
+});
+
+// Register logic
+app.post("/register", async (req, res) => {
+  const { email, password } = req.body;
+
+  const exists = await User.findOne({ email });
+  if (exists) {
+    return res.send("Email bestaat al");
+  }
+
+  await User.create({ email, password });
+  res.redirect("/login");
+});
+
+// Dashboard (beveiligd)
+app.get("/dashboard", (req, res) => {
+  if (!req.session.user) return res.redirect("/login");
+
+  res.render("index", {
+    title: "Home",
+    user: req.session.user,
+  });
+});
+
+// Logout
+app.get("/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.redirect("/login");
+  });
+});
+
+
+// JSON ophalen via fetch (oude functionaliteit blijft werken)
 async function getItems() {
   const res = await fetch("http://localhost:3000/data/items.json");
   return await res.json();
@@ -31,10 +139,11 @@ async function getCharacters() {
   return await res.json();
 }
 
-// Homepage (Redirect characters)
+// Homepage
 app.get("/", (req, res) => {
   res.render("index", {
-    title: "Home"
+    title: "Home",
+    user: req.session.user || null,
   });
 });
 
@@ -54,20 +163,19 @@ app.get("/characters", async (req, res) => {
   const sort = req.query.sort?.toString() || "name";
   const dir = req.query.dir === "desc" ? -1 : 1;
 
-  if (sort) {
-    characters.sort((a: any, b: any) => {
-      if (a[sort] < b[sort]) return -1 * dir;
-      if (a[sort] > b[sort]) return 1 * dir;
-      return 0;
-    });
-  }
+  characters.sort((a: any, b: any) => {
+    if (a[sort] < b[sort]) return -1 * dir;
+    if (a[sort] > b[sort]) return 1 * dir;
+    return 0;
+  });
 
   res.render("characters", {
     title: "Characters",
     characters,
     search,
     sort,
-    dir
+    dir,
+    user: req.session.user || null,
   });
 });
 
@@ -84,11 +192,12 @@ app.get("/characters/:id", async (req, res) => {
 
   res.render("character-detail", {
     title: character.name,
-    character
+    character,
+    user: req.session.user || null,
   });
 });
 
-// item overview
+// Items
 app.get("/items", async (req, res) => {
   let items = await getItems();
 
@@ -104,12 +213,12 @@ app.get("/items", async (req, res) => {
 
   // Sort op rarity/zeldzaamheid
   const rarityOrder: any = {
-    "common": 1,
-    "uncommon": 2,
-    "rare": 3,
+    common: 1,
+    uncommon: 2,
+    rare: 3,
     "super rare": 4,
-    "epic": 5,
-    "legendary": 6
+    epic: 5,
+    legendary: 6,
   };
 
   items.sort((a: any, b: any) => {
@@ -119,6 +228,7 @@ app.get("/items", async (req, res) => {
       return (aRank - bRank) * dir;
     }
 
+    // Default sort
     if (a[sort] < b[sort]) return -1 * dir;
     if (a[sort] > b[sort]) return 1 * dir;
     return 0;
@@ -130,11 +240,12 @@ app.get("/items", async (req, res) => {
     items,
     search,
     sort,
-    dir
+    dir,
+    user: req.session.user || null,
   });
 });
 
-// item detail
+// Item detail
 app.get("/items/:id", async (req, res) => {
   const items = await getItems();
   const id = Number(req.params.id);
@@ -145,11 +256,12 @@ app.get("/items/:id", async (req, res) => {
 
   res.render("item-detail", {
     title: item.name,
-    item
+    item,
+    user: req.session.user || null,
   });
 });
 
-// locations
+// Locations
 app.get("/locations", async (req, res) => {
   let locations = await getLocations();
 
@@ -174,11 +286,12 @@ app.get("/locations", async (req, res) => {
     locations,
     search,
     sort,
-    dir
+    dir,
+    user: req.session.user || null,
   });
 });
 
-// location detail
+// Location detail
 app.get("/locations/:id", async (req, res) => {
   const locations = await getLocations();
   const id = Number(req.params.id);
@@ -189,15 +302,17 @@ app.get("/locations/:id", async (req, res) => {
 
   res.render("location-detail", {
     title: location.name,
-    location
+    location,
+    user: req.session.user || null,
   });
 });
 
-//OOS Paginas
+// OOS Paginas
 app.get("/quests", (req, res) => {
   res.render("out-of-scope", {
     title: "Quests",
-    page: "Quests"
+    page: "Quests",
+    user: req.session.user || null,
   });
 });
 

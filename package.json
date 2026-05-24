@@ -4,11 +4,13 @@
   "description": "## Installation",
   "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "tsc && cp -r views dist/views && cp -r public dist/public",
-    "start": "node dist/server.js",
-    "dev": "ts-node server.ts"
-  },
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "postinstall": "npm run build",
+  "build": "tsc && cp -r views dist/views && cp -r public dist/public",
+  "start": "node dist/server.js",
+  "dev": "tsx server.ts"
+}
+,
   "keywords": [],
   "author": "",
   "license": "ISC",

@@ -27,7 +27,7 @@ app.use((0, express_session_1.default)({
     cookie: {
         maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dagen
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production" // true voor https (dus render of wanneer het gehost wordt) false voor http (dus local host)
+        secure: false // true voor https (dus render of wanneer het gehost wordt) false voor http (dus local host)
     }
 }));
 // Nodig voor POST forms (login/register)

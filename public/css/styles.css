@@ -132,7 +132,7 @@ ul {
 /* Aside */
 .layout-container {
   display: flex;
-  min-height: 100vh;
+  min-height: 94.7vh;
 }
 
 .sidebar {
@@ -148,8 +148,16 @@ ul {
 }
 
 .sidebar ul {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   list-style: none;
   padding-left: 0;
+}
+
+.sidebar ul li:last-child {
+  margin-top: auto;
+  font-weight: bolder;
 }
 
 .sidebar li {
@@ -163,6 +171,14 @@ ul {
 
 .sidebar a:hover {
   text-decoration: underline;
+}
+
+.logout{
+  color: white;
+}
+
+.logout:hover{
+  color: rgba(255, 0, 0, 0.466);
 }
 
 .content-area {

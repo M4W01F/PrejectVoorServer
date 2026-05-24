@@ -9,7 +9,7 @@
             <a href="/register" style="color:white;">Register</a>
         <% } else { %>
             <span style="margin-right:1rem;"><%= session.user.email %></span>
-            <a href="/logout" style="color:white;">Logout</a>
+            <a href="/logout" class="logout">Logout</a>
         <% } %>
     </div>
 </nav>

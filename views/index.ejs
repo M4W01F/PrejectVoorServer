@@ -3,9 +3,15 @@
 <p>        
   <% if (session && session.user) { %>
   Welkom, <b><%= session.user.email %></b><br><br>
-  <% } %>
+
   Dit is de startpagina.<br>  
   Voor nu is het aangeraden om naar de <strong>Characters</strong> pagina te gaan.
+  <% } else { %>
+  Welkom,<br><br>
+  Dit is de startpagina.<br>              
+  U bent nog niet ingelogged gelieven <a href="/login">inteloggen</a> of te <a href="/register">registreren</a>
+  <% } %>
+  
 </p>
 
 <p>

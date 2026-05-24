@@ -1,3 +1,6 @@
+<% if (!session || !session.user) { %>
+  <%- include("redirect", { url: "/dashboard" }) %>
+<% } else { %>
 <h1>Characters</h1>
 
 <form method="GET">
@@ -69,3 +72,4 @@
     <% }) %>
   </tbody>
 </table>
+<% } %>

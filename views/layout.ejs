@@ -13,13 +13,19 @@
   <div class="layout-container">
 
     <aside class="sidebar">
-      <h3>Navigation</h3>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/characters">Characters</a></li>
-        <li><a href="/items">Items</a></li>
-        <li><a href="/locations">Locations</a></li>
-        <li><a href="/quests">Quests</a></li>
+        <h3>Navigation</h3>
+        <% if (!session || !session.user) { %>
+          <li></li><a href="/login" style="color:white; margin-right:1rem;">Login</a></li>
+          <li></li><a href="/register" style="color:white;">Register</a></li>
+        <% } else { %>
+          <li><a href="/">Home</a></li>
+          <li><a href="/characters">Characters</a></li>
+          <li><a href="/items">Items</a></li>
+          <li><a href="/locations">Locations</a></li>
+          <li><a href="/quests">Quests</a></li>
+          <li><a href="/logout" class="logout">Logout</a></li>
+        <% } %>
       </ul>
     </aside>
 

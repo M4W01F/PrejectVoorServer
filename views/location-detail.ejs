@@ -1,6 +1,10 @@
+<% if (!session || !session.user) { %>
+  <%- include("redirect", { url: "/dashboard" }) %>
+<% } else { %>
 <h1><%= location.name %></h1>
 
 <p><strong>Region:</strong> <%= location.region %></p>
 <p><strong>Danger Level:</strong> <%= location.dangerLevel %></p>
 
 <p><a href="/locations">Back to Locations</a></p>
+<% } %>

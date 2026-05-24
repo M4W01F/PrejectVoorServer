@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import session from "express-session";
 import bodyParser from "body-parser";
+import bcrypt from "bcrypt";
 
 dotenv.config();
 
@@ -57,33 +58,42 @@ app.use((req, res, next) => {
 
 // Login pagina
 app.get("/login", (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  if (req.session.user) return res.redirect("/dashboard");
   res.render("login", { title: "Login", error: null });
 });
+
 
 // Login logic
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
-  // Admin login via ENV
-  if (
-    email === process.env.ADMIN_EMAIL &&
-    password === process.env.ADMIN_PASSWORD
-  ) {
-    req.session.user = { email, role: "admin" };
-    return res.redirect("/dashboard");
-  }
-
-  // User login via database
+  // Zoek user in database
   const user = await User.findOne({ email });
 
-  if (!user || user.password !== password) {
+  if (!user) {
     return res.render("login", {
       title: "Login",
       error: "Ongeldige login gegevens",
     });
   }
 
-  req.session.user = { email: user.email, role: "user" };
+  // Vergelijk wachtwoord met bcrypt
+  const match = await bcrypt.compare(password, user.password);
+
+  if (!match) {
+    return res.render("login", {
+      title: "Login",
+      error: "Ongeldige login gegevens",
+    });
+  }
+
+  // Login OK → sessie zetten
+  req.session.user = {
+    email: user.email,
+    role: user.role, // "ADMIN" of "USER"
+  };
+  
   res.redirect("/dashboard");
 });
 
@@ -101,7 +111,15 @@ app.post("/register", async (req, res) => {
     return res.send("Email bestaat al");
   }
 
-  await User.create({ email, password });
+  // Hash het wachtwoord
+  const hashed = await bcrypt.hash(password, 10);
+
+  await User.create({
+    email,
+    password: hashed,
+    role: "USER" // <-- default user role
+  });
+
   res.redirect("/login");
 });
 
@@ -123,7 +141,9 @@ app.get("/logout", (req, res) => {
 });
 
 
-// JSON ophalen via fetch (oude functionaliteit blijft werken)
+
+// JSON ophalen via fetch (oude functionaliteit blijft werken) nu via database
+/* OUD alleen gebruiken wanneer geen internet en local te rennen
 async function getItems() {
   const res = await fetch("http://localhost:3000/data/items.json");
   return await res.json();
@@ -138,6 +158,30 @@ async function getCharacters() {
   const res = await fetch("http://localhost:3000/data/characters.json");
   return await res.json();
 }
+*/
+// database versie fetch functie json
+async function getCharacters() {
+  return await mongoose.connection
+    .collection("characters")
+    .find()
+    .toArray();
+}
+
+async function getItems() {
+  return await mongoose.connection
+    .collection("items")
+    .find()
+    .toArray();
+}
+
+async function getLocations() {
+  return await mongoose.connection
+    .collection("locations")
+    .find()
+    .toArray();
+}
+
+
 
 // Homepage
 app.get("/", (req, res) => {

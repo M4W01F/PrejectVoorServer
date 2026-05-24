@@ -28,7 +28,7 @@ app.use(
     cookie: {
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dagen
       httpOnly: true,
-      secure: false // true voor https (dus render of wanneer het gehost wordt) false voor http (dus local host)
+      secure: true // true voor https (dus render of wanneer het gehost wordt) false voor http (dus local host)
     }
   })
 );

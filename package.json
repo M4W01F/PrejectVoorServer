@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "tsc",
+    "build": "tsc && cp -r views dist/views && cp -r public dist/public",
     "start": "node dist/server.js",
     "dev": "ts-node server.ts"
   },
@@ -20,17 +20,16 @@
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.19.0",
     "mongodb": "^7.2.0",
-    "mongoose": "^9.5.0",
-    "typescript": "^5.9.3",
-
-    "@types/node": "^25.3.5" 
+    "mongoose": "^9.5.0"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.6",
     "@types/express-ejs-layouts": "^2.5.4",
     "@types/express-session": "^1.19.0",
-    "ts-node": "^10.9.2"
+    "@types/node": "^25.3.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=18.x"

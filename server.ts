@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 3000;
 
 // EJS instellen
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
+app.set("views", path.join(process.cwd(), "views"));
 app.use(expressLayouts);
 app.set("layout", "layout");
 
@@ -28,7 +28,7 @@ app.use(
     cookie: {
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dagen
       httpOnly: true,
-      secure: true // true voor https (dus render of wanneer het gehost wordt) false voor http (dus local host)
+      secure: false // true voor https (dus render of wanneer het gehost wordt) false voor http (dus local host)
     }
   })
 );
